@@ -1,0 +1,176 @@
+Reference,Value,Section,Source grid,Role,Review note
+J1,Switchcraft 12A,01_clean_preamp,A2,Normal input jack,Contact names are functional; no solder-lug numbers assigned. Normal contact opens with a plug.
+R1,1M,01_clean_preamp,A2,Normal input grid leak,
+R2,33k,01_clean_preamp,B1,Normal input grid stopper,
+SK1,7025 / V1,01_clean_preamp,B1,V1 socket; shared by both 7025 triode symbols,SK1 is the socket reference; V1 is the source tube ID. Only pins drawn in the PDF are captured.
+R3,100k 1%,01_clean_preamp,B1,V1 first triode plate load,
+R4,1.5k 1%,01_clean_preamp,B2,V1 first triode cathode,
+C1,10uF,01_clean_preamp,B2,V1 first triode cathode bypass,
+R11,220k,01_clean_preamp,E2,V1 second triode input network,
+C9,500pF,01_clean_preamp,E2,V1 input resistor bypass,
+R12,10M,01_clean_preamp,E1,"V1 input network, left upper",
+R13,10M,01_clean_preamp,E2,"V1 input network, left lower",
+C10,0.05uF,01_clean_preamp,E1,V1 second triode input network,
+R14,10M,01_clean_preamp,F1,"V1 input network, right upper",
+R15,10M,01_clean_preamp,F1,"V1 input network, horizontal",
+R16,100k,01_clean_preamp,F1,V1 second triode plate load,
+R17,1.5k,01_clean_preamp,F2,V1 second triode cathode,
+C12,10uF,01_clean_preamp,F2,V1 second triode cathode bypass,
+C11,0.05uF,01_clean_preamp,F1,V1 output coupling capacitor,
+R5,150k,02_tone_and_pab,C2,Tone-stack slope resistor,Source explicitly says metal film.
+C3,0.002uF,02_tone_and_pab,C1,Tone-stack coupling capacitor,
+R6,4.7M,02_tone_and_pab,C1,Mid Boost switch network,
+C2,300pF,02_tone_and_pab,C1,Mid Boost capacitor in current full-opacity circuit,
+S1,Two-pole Mid Boost switch,02_tone_and_pab,C1,Both poles share S1,"Both source poles shown toward RIGHT (self-connected). LEFT shorts C2. Logical contact names, not lug numbers."
+RV1,250k Alpha,02_tone_and_pab,D1,Treble pot,
+R7,100k,02_tone_and_pab,D2,Treble / Rock-Jazz network,
+S3,On-Off-On Rock/Jazz; center is PAB,02_tone_and_pab,D2,Both poles share S3,Source shows UP contacts. On-Off-On: center opens both poles and is manual PAB. Logical contacts only.
+R8,22M,02_tone_and_pab,D2,"Rock-Jazz / PAB network, left",
+R10,22M,02_tone_and_pab,E2,"PAB network, right",
+C4,0.1uF,02_tone_and_pab,C2,Bass branch tone capacitor,
+C5,0.01uF,02_tone_and_pab,C2,Middle branch tone capacitor,
+C6,0.001uF,02_tone_and_pab,C2,Bass branch shunt capacitor,
+C7,0.005uF,02_tone_and_pab,C3,Bass control bypass capacitor,C7 top crosses bass-wiper wire without a dot; connects only S3 lower DOWN contact.
+RV3,250k A CTS,02_tone_and_pab,C3,Middle pot,Upper end explicitly NC in source; used as rheostat.
+RV4,500k A,02_tone_and_pab,C3,Bass pot,
+R9,10k,02_tone_and_pab,C3,Bass control lower resistor,
+RV2,1M A,02_tone_and_pab,E1,Volume pot,
+C8,300pF ceramic,02_tone_and_pab,E1,Bright-switch capacitor,
+S2,Bright switch,02_tone_and_pab,E1,Single switch,Shown open in source.
+K1,Omron G5V-2-H1-DC12,02_tone_and_pab,E3,PAB relay: coil and both contact sets,Source does not identify energized/rest contact position or package pin numbers. UP/DOWN mean drawing position. DOWN contacts marked N.C. mean unconnected.
+D1,Type not stated,02_tone_and_pab,E3,PAB relay flyback diode,Flyback diode type unspecified. Cathode is the +12 V coil side.
+J2,Switchcraft 14B,03_fet_input,A4,FET input jack,Functional names follow drawing top-to-bottom; physical 14B lug and tip/ring assignments require its datasheet. Normals open with plug.
+R18,150k / 2W,03_fet_input,B3,FET supply dropping resistor,
+R19,8.2k,03_fet_input,A3,FET supply shunt resistor,
+C13,100uF / 50V,03_fet_input,B3,FET supply filter,This is the 100 uF / 50 V FET capacitor; not a bias-supply capacitor.
+R20,10k,03_fet_input,B4,FET drain resistor,
+R21,3.3M,03_fet_input,B4,FET gate bias resistor,
+R22,1M,03_fet_input,B4,FET gate series resistor,
+C14,100pF mica,03_fet_input,B4,FET gate bypass capacitor,
+Q1,2N4416A,03_fet_input,C4,FET input transistor,"Source labels D/G/S/CASE. Case connects ground, not source. No TO-72 lead numbers inferred."
+R23,Rs ~3k; adjust bias,03_fet_input,B4,FET source resistor; source gives no fixed final value,No fixed final value: set by FET bias procedure. Older 1k is faded historical content.
+C16,4.7uF,03_fet_input,C4,FET source bypass,
+C15,4.7uF,03_fet_input,C4,FET output coupling,
+RV5,10k,03_fet_input,C4,FET output trimmer,
+K2,Omron G5V-2-H1-DC12,04_overdrive_and_loop,G3,OD relay: coil and both contact sets,"UP/DOWN are source drawing positions, not asserted NO/NC or energized states. No physical relay pin numbers assigned."
+D2,Type not stated,04_overdrive_and_loop,G3,OD relay flyback diode,Flyback diode model unspecified.
+R24,220k-470k; unresolved,04_overdrive_and_loop,I2,OD entrance series resistor; retain source range,Source range preserved. No choice of resistance or construction approved.
+RV7,100k,04_overdrive_and_loop,I2,OD entrance trimmer,
+R25,68k,04_overdrive_and_loop,I2,V2 first triode grid stopper,
+SK2,7025 / V2,04_overdrive_and_loop,J2,V2 socket; shared by both 7025 triode symbols,
+R26,100k,04_overdrive_and_loop,J1,V2 first triode plate load,
+R27,1.5k,04_overdrive_and_loop,J2,V2 first triode cathode,Active ground label is 1. Faded source note says cathodes may ground with V1; physical historical location uncertain.
+C19,270pF X5F 1kV,04_overdrive_and_loop,J2,V2 first triode plate-to-cathode capacitor,
+C20,4.7uF,04_overdrive_and_loop,J2,V2 first triode cathode bypass,
+C18,0.01uF,04_overdrive_and_loop,J1,V2 first triode output coupling,
+R28,100k,04_overdrive_and_loop,J1,OD interstage series resistor,
+RV8,250k A,04_overdrive_and_loop,K2,OD Level pot,
+R29,180k,04_overdrive_and_loop,K2,V2 second triode grid stopper,
+R30,100k,04_overdrive_and_loop,L1,V2 second triode plate load,
+R31,1.5k,04_overdrive_and_loop,L2,V2 second triode cathode,Physical cathode grounding uncertainty retained; active drawing says ground 1.
+C22,270pF X5F 1kV,04_overdrive_and_loop,L2,V2 second triode plate-to-cathode capacitor,
+C23,4.7uF,04_overdrive_and_loop,L2,V2 second triode cathode bypass,
+C21,0.005uF,04_overdrive_and_loop,L2,V2 second triode output coupling,
+R32,150k,04_overdrive_and_loop,L2,OD output series resistor,
+RV9,100k B,04_overdrive_and_loop,L2,OD Ratio pot,
+RV6,1M A,04_overdrive_and_loop,G2,Master pot,
+C17,15pF,04_overdrive_and_loop,G1,Master bright bypass,
+J3,Switchcraft 11,04_overdrive_and_loop,I1,Send jack,Loop chassis ground location 1.5.
+J4,Switchcraft 12A,04_overdrive_and_loop,I2,Return jack,Normal contact connects send when no return plug. PI tail/presence return also goes to this sleeve/ground 1.5.
+C24,0.02uF,05_phase_inverter,H5,Phase-inverter signal coupling,
+SK3,7025 / V3,05_phase_inverter,I5,V3 socket; shared by both 7025 triode symbols,
+R35,1M,05_phase_inverter,I5,Phase-inverter upper grid return,
+R37,1M,05_phase_inverter,I5,Phase-inverter lower grid return,
+R36,820R,05_phase_inverter,I5,Phase-inverter shared cathode resistor,
+R34,24k,05_phase_inverter,H5,Phase-inverter tail network,
+C25,0.1uF,05_phase_inverter,H5,Phase-inverter lower grid coupling,
+R33,4.7k / 3W,05_phase_inverter,H4,Negative-feedback resistor,"Feedback is from fixed 4-ohm tap, not selector common."
+R38,390R,05_phase_inverter,H6,Phase-inverter tail / presence return,
+RV11,2k,05_phase_inverter,H6,Presence pot,Lower end shown unconnected (not bridged to wiper).
+C26,1.0uF tantalum,05_phase_inverter,H6,Presence capacitor,
+R39,110k (CF),05_phase_inverter,I5,Phase-inverter upper plate resistor,
+R40,120k (CF),05_phase_inverter,I5,Phase-inverter lower plate resistor,
+RV10,10k,05_phase_inverter,I5,Phase-inverter balance trimmer,
+C27,0.1uF,05_phase_inverter,I4,Upper output-pair grid coupling,
+C28,0.1uF,05_phase_inverter,I6,Lower output-pair grid coupling,
+R41,220k,05_phase_inverter,J5,Upper output-pair grid return,
+R42,220k,05_phase_inverter,J5,Lower output-pair grid return,
+R43,5.1k,06_output_stage,J4,V4 control-grid stopper,
+R44,470R / 5W,06_output_stage,K4,V4 screen-grid resistor,
+SK4,6L6 / V4,06_output_stage,K4,V4 6L6 socket,Only source pins 3/4/5/8 captured. Heaters 2/7 and any spare socket lugs are not specified.
+R45,1R,06_output_stage,K4,V4 cathode current-sense resistor,
+TP1,V4 cathode,06_output_stage,J4,Test point for R45,
+R46,5.1k,06_output_stage,J4,V5 control-grid stopper,
+R47,470R / 5W,06_output_stage,K4,V5 screen-grid resistor,
+SK5,6L6 / V5,06_output_stage,K4,V5 6L6 socket,Only source pins 3/4/5/8 captured. Heaters 2/7 and any spare socket lugs are not specified.
+R48,1R,06_output_stage,K5,V5 cathode current-sense resistor,
+TP2,V5 cathode,06_output_stage,K4,Test point for R48,
+R49,5.1k,06_output_stage,J6,V6 control-grid stopper,
+R50,470R / 5W,06_output_stage,K6,V6 screen-grid resistor,
+SK6,6L6 / V6,06_output_stage,K6,V6 6L6 socket,Only source pins 3/4/5/8 captured. Heaters 2/7 and any spare socket lugs are not specified.
+R51,1R,06_output_stage,K6,V6 cathode current-sense resistor,
+TP3,V6 cathode,06_output_stage,K6,Test point for R51,
+R52,5.1k,06_output_stage,J6,V7 control-grid stopper,
+R53,470R / 5W,06_output_stage,K6,V7 screen-grid resistor,
+SK7,6L6 / V7,06_output_stage,K6,V7 6L6 socket,Only source pins 3/4/5/8 captured. Heaters 2/7 and any spare socket lugs are not specified.
+R54,1R,06_output_stage,J6,V7 cathode current-sense resistor,
+TP4,V7 cathode,06_output_stage,J6,Test point for R54,
+TP5,Ground 2.5,06_output_stage,J5,Bias-ground test point,
+T3,2k primary; 4/8/16 ohm,06_output_stage,L5,Output transformer,Only lower secondary tap is explicitly labeled 4 ohm. Upper/middle = 8 and 16 ohm in unassigned order. Do not infer colors or phase dots.
+S10,Impedance selector,06_output_stage,L5,4/8/16 ohm output selector,Source drawn selecting lower 4-ohm tap. Upper/middle 8/16-ohm identities unresolved.
+J5,Switchcraft 11,06_output_stage,M5,Extension speaker jack,
+J6,Switchcraft 12A,06_output_stage,M5,Main speaker jack,"Main speaker normal contact shorts output to chassis when unplugged, as drawn."
+P1,Mains plug,07_mains_and_high_voltage,A7,Line / neutral / protective earth power connector,Protective earth/chassis drawn. Do not infer bonds between numbered ground locations.
+F1,3A Slow Blow,07_mains_and_high_voltage,A8,Mains fuse,
+S8,Power Switch,07_mains_and_high_voltage,B8,Current mains power switch,Shown open. Active line runs through fuse and switch; pale ground switch/outlet omitted.
+T1,Fender Twin PT 022756,07_mains_and_high_voltage,B7,Main power transformer,"Lead colors/positions are exactly those printed, not physical pin numbers. No phase dots or winding voltage inferred."
+D8,UF4007,07_mains_and_high_voltage,C7,"HV rectifier, upper left; original note also mentions 1N4007",
+D9,UF4007,07_mains_and_high_voltage,D7,"HV rectifier, upper right; original note also mentions 1N4007",
+D10,UF4007,07_mains_and_high_voltage,C7,"HV rectifier, lower left; original note also mentions 1N4007",
+D11,UF4007,07_mains_and_high_voltage,D7,"HV rectifier, lower right; original note also mentions 1N4007",
+C37,220uF / 300V,07_mains_and_high_voltage,E7,Upper reservoir capacitor,
+C38,220uF / 300V,07_mains_and_high_voltage,E8,Lower reservoir capacitor,
+R63,270k / 2W,07_mains_and_high_voltage,E7,Upper reservoir capacitor balancing resistor,
+R64,270k / 2W,07_mains_and_high_voltage,E8,Lower reservoir capacitor balancing resistor,
+S9,Standby,07_mains_and_high_voltage,E7,Standby switch,Shown open; reservoir capacitors remain connected before standby.
+L1,022699,07_mains_and_high_voltage,F7,Power-supply choke,
+C39,22uF / 500V,07_mains_and_high_voltage,F7,B+2 filter,
+R65,2.2k / 2W,07_mains_and_high_voltage,F7,B+2 to B+3 dropping resistor,"Direct tracing corrects older catalog description: B+2 to B+3, not B+1 to B+2."
+C40,22uF / 500V,07_mains_and_high_voltage,G7,B+3 filter,
+R66,22k / 2W,07_mains_and_high_voltage,G7,B+3 to B+4 dropping resistor,B+3 to B+4.
+C41,22uF / 500V,07_mains_and_high_voltage,G7,B+4 filter,
+R67,2.2k / 2W,07_mains_and_high_voltage,H7,B+4 to B+5 dropping resistor,B+4 to B+5.
+C42,22uF / 500V,07_mains_and_high_voltage,H7,B+5 filter,
+R58,470R,08_bias_and_heater_reference,C6,Bias supply input resistor,
+D7,1N4007,08_bias_and_heater_reference,C6,Bias supply rectifier,"Negative rectification: cathode toward transformer tap, anode toward negative filter."
+C35,47uF / 100V,08_bias_and_heater_reference,D6,Bias supply first filter,Positive terminal is ground; negative terminal is BIAS_RAW.
+R59,10k,08_bias_and_heater_reference,D6,Bias supply filter resistor,
+C36,47uF / 100V,08_bias_and_heater_reference,D6,Bias supply second filter,Positive terminal is ground; negative terminal is BIAS.
+RV12,10k,08_bias_and_heater_reference,D6,Fail-safe bias trimmer,Wiper explicitly tied to negative-bias end. This is the active fail-safe revision.
+R60,15k,08_bias_and_heater_reference,E6,Bias trim lower resistor,
+R61,120R 2%,08_bias_and_heater_reference,C8,Lower GRN heater lead reference to ground 2,Source lower GRN lead runs to R61; do not replace with assumed center tap.
+R62,120R 2%,08_bias_and_heater_reference,D8,Upper GRN heater lead reference to ground 3,Source upper GRN lead runs to R62. Individual tube heater connections not drawn.
+T2,12VAC PT,09_relay_power_and_footswitch,B6,Relay power transformer,Center tap explicitly N.C.; 12 VAC bridge supply. Black lead orientation follows drawing; no phase dots.
+D3,1N4007,09_relay_power_and_footswitch,C5,"Relay bridge rectifier, upper left",
+D4,1N4007,09_relay_power_and_footswitch,C5,"Relay bridge rectifier, upper right",
+D5,1N4007,09_relay_power_and_footswitch,C6,"Relay bridge rectifier, lower left",
+D6,1N4007,09_relay_power_and_footswitch,C6,"Relay bridge rectifier, lower right",
+C33,1000uF / 25V,09_relay_power_and_footswitch,C6,Relay supply input filter,
+U1,LM7812,09_relay_power_and_footswitch,D5,12V relay-supply regulator,"Pins 1=IN, 2=GND, 3=OUT are explicitly printed in source."
+C34,1000uF / 25V,09_relay_power_and_footswitch,D6,Relay supply output filter,
+R55,1k,09_relay_power_and_footswitch,D5,Relay / OD footswitch LED feed,
+R56,1k,09_relay_power_and_footswitch,D5,Relay / PAB footswitch LED feed,
+R57,1k,09_relay_power_and_footswitch,D5,Panel LED series resistor,
+LED1,Panel LED,09_relay_power_and_footswitch,E6,Front-panel indicator,Ground arrow has no number. Kept as its own named ground pending confirmation of bond to relay ground 5.
+J7,"Switchcraft A5F, 5-pin XLR",09_relay_power_and_footswitch,F4,Chassis footswitch connector,Printed pin numbers preserved. J7/J8 matching numbers interpreted as straight-through cable; verify actual cable before wiring.
+J8,"Switchcraft, 5-pin XLR",09_relay_power_and_footswitch,F5,Footswitch-side connector,"Paired to J7 by printed numbers, no connector gender/orientation inferred beyond source."
+LED2,Red,09_relay_power_and_footswitch,E6,OD footswitch indicator,
+LED3,Green,09_relay_power_and_footswitch,F6,PAB footswitch indicator,
+S4,OD Switch,09_relay_power_and_footswitch,E4,Chassis OD switch,"Source shows UP, enabling footswitch. DOWN directly grounds OD coil."
+C29,0.1uF,09_relay_power_and_footswitch,E5,OD panel switch suppression,
+S5,PAB Switch,09_relay_power_and_footswitch,F5,Chassis PAB switch,"Source shows UP; DOWN unused. Manual PAB is Rock/Jazz center, not an inferred panel ground."
+C30,0.1uF,09_relay_power_and_footswitch,F4,PAB panel switch suppression,"Parallel to S5 used contacts, not across relay coil or to ground."
+S6,OD Foot Switch,09_relay_power_and_footswitch,F6,Pedal OD switch,Shown UP; unused DOWN contact marked NC in source.
+C31,0.1uF,09_relay_power_and_footswitch,F6,OD footswitch suppression,
+S7,PAB Foot Switch,09_relay_power_and_footswitch,F6,Pedal PAB switch,Shown UP; unused DOWN contact marked NC in source.
+C32,0.1uF,09_relay_power_and_footswitch,F6,PAB footswitch suppression,

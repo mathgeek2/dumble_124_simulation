@@ -2,6 +2,12 @@
 
 An independent simulation based on The Amp Garage #124 schematic revision 1.4. This package contains the nominal circuit, its stage schematics, local device models and saved simulation results. Release 1.1 identifies this simulation package.
 
+## Labeled reference schematic
+
+[Open the full #124 schematic (PDF)](TAG_124_prj/reference/TAG_124_Schematic.pdf) · [Look up a component (CSV)](TAG_124_prj/reference/component-register.csv)
+
+The model follows the 1988 Skyliner drawing, version 1.4, with MP Manning’s May 9, 2025 revision and the October 24, 2026 reference overlay. The PDF contains all 175 active component references. Search for a label such as **R58**, **RV12** or **C37** in the PDF. The index gives its value, circuit section, drawing grid and function. **SK1–SK7** identify the sockets for **V1–V7**. The faded historical circuit and conditional C43–C46 are outside the active model.
+
 ## First look
 
 1. Download the [120 V project ZIP with saved results](https://github.com/mathgeek2/dumble_124_simulation/raw/refs/heads/main/downloads/TAG_124_QucsS_v1.1.zip) or clone this repository. Extract any ZIP and keep the TAG_124_prj folder together. In Qucs-S choose Open Project and select that folder.
