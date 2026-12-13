@@ -1,0 +1,5 @@
+*.dat.ngspice
+*.plot
+*.raw
+.DS_Store
+*~

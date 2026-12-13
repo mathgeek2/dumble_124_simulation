@@ -1,0 +1,772 @@
+* Qucs 26.2.0  Full_124.sch
+.INCLUDE "devices.inc"
+.SUBCKT AX7_valve plate grid cathode 
+
+Xval plate grid cathode AX7
+.ENDS
+.SUBCKT clean b5 clean_out fet_out normal_in v1a_p volume_w 
+C1 v1a_k 0  10U 
+C9 volume_w v1b_g  500P 
+C10 boot_c10_r14 boot_c10_r12  0.05U 
+C11 v1b_p clean_out  0.05U 
+C12 v1b_k 0  10U 
+
+R1 normal_in 0  1MEG tc1=0 tc2=0 
+R2 normal_in v1a_g  33K tc1=0 tc2=0 
+R3 b5 v1a_p  100K tc1=0 tc2=0 
+R4 v1a_k 0  1.5K tc1=0 tc2=0 
+R11 volume_w v1b_g  220K tc1=0 tc2=0 
+R12 boot_c10_r12 boot_r12_r13  10MEG tc1=0 tc2=0 
+R13 boot_r12_r13 v1b_g  10MEG tc1=0 tc2=0 
+R14 boot_c10_r14 boot_r14_r15  10MEG tc1=0 tc2=0 
+R15 boot_r14_r15 v1b_p  10MEG tc1=0 tc2=0 
+R16 b5 v1b_p  100K tc1=0 tc2=0 
+R17 v1b_k 0  1.5K tc1=0 tc2=0 
+XSK1A v1a_p v1a_g v1a_k AX7_valve
+XSK1B v1b_p v1b_g v1b_k AX7_valve
+RJ1 normal_in fet_out {contact(fet_input)}
+.ENDS
+.SUBCKT tone pab_coil_low relay_12v v1a_p volume_w 
+C2 mid_cap_in treble_top  300P 
+C3 v1a_p mid_cap_in  0.002U 
+C4 tone_low bass_top  0.1U 
+C5 tone_low mid_w  0.01U 
+C6 bass_top bass_bottom  0.001U 
+C7 c7_top 0  0.005U 
+C8 volume_in bright_c8_s2  300P 
+
+
+R5 v1a_p tone_low  150K tc1=0 tc2=0 
+R6 mid_cap_in 0  4.7MEG tc1=0 tc2=0 
+R7 rj_r7 volume_in  100K tc1=0 tc2=0 
+R8 bass_w rj_a_common  22MEG tc1=0 tc2=0 
+R9 bass_bottom 0  10K tc1=0 tc2=0 
+R10 rj_b_common treble_bottom  22MEG tc1=0 tc2=0 
+
+
+
+
+
+
+
+D1 pab_coil_low relay_12v rect
+RK1coil relay_12v pab_coil_low 960
+SK1AUP treble_bottom rj_b_common ctl_rest 0 relay_sw
+SK1BUP bass_w rj_a_common ctl_rest 0 relay_sw
+BK1rest ctl_rest 0 V={12-v(relay_12v,pab_coil_low)}
+RRV1a treble_top volume_in {max(.001,(250k)*(1-(treble)))}
+RRV1b volume_in treble_bottom {max(.001,(250k)*(treble))}
+RRV2a volume_in volume_w {max(.001,(1Meg)*(1-(volume)))}
+RRV2b volume_w 0 {max(.001,(1Meg)*(volume))}
+RRV3a unconnected__rv3_pada_ mid_w {max(.001,(250k)*(1-(middle)))}
+RRV3b mid_w 0 {max(.001,(250k)*(middle))}
+RRV4a bass_top bass_w {max(.001,(500k)*(1-(bass)))}
+RRV4b bass_w bass_bottom {max(.001,(500k)*(bass))}
+RS1 treble_top mid_cap_in {contact(midboost)}
+RS2 bright_c8_s2 volume_w {contact(bright)}
+RS3AUP rj_a_common bass_top {contact(rock==1)}
+RS3ADOWN rj_a_common rj_r7 {contact(rock==0)}
+RS3BUP rj_b_common bass_top {contact(rock==1)}
+RS3BDOWN rj_b_common c7_top {contact(rock==0)}
+.ENDS
+.SUBCKT fet b5 fet_d fet_in fet_out fet_vdd 
+C13 fet_vdd 0  100U 
+C14 fet_in fet_g  100P 
+C15 fet_d fet_trim_top  4.7U 
+C16 fet_s 0  4.7U 
+
+
+R18 b5 fet_vdd  150K tc1=0 tc2=0 
+R19 fet_vdd 0  {FET_R19} tc1=0 tc2=0 
+R20 fet_vdd fet_d  10K tc1=0 tc2=0 
+R21 fet_in 0  3.3MEG tc1=0 tc2=0 
+R22 fet_in fet_g  1MEG tc1=0 tc2=0 
+R23 fet_s 0  {FET_RS} tc1=0 tc2=0 
+
+RJ2in fet_in 0 {contact(1-fet_input)}
+RJ2out 0 fet_out {contact(1-fet_input)}
+JQ1 fet_d fet_g fet_s fet4416
+RRV5a fet_trim_top fet_out {max(.001,(10k)*(1-(fet_trim)))}
+RRV5b fet_out 0 {max(.001,(10k)*(fet_trim))}
+.ENDS
+.SUBCKT overdrive b4 clean_out od_coil_low od_out pi_in relay_12v send 
+C17 master_in send  15P 
+C18 v2a_p od1_coupled  0.01U 
+C19 v2a_p v2a_k  270P 
+C20 v2a_k 0  4.7U 
+C21 v2b_p od2_coupled  0.005U 
+C22 v2b_p v2b_k  270P 
+C23 v2b_k 0  4.7U 
+
+
+
+
+R24 od_in od_trim_top  {OD_ENTRY} tc1=0 tc2=0 
+R25 od_trim_w v2a_g  68K tc1=0 tc2=0 
+R26 b4 v2a_p  100K tc1=0 tc2=0 
+R27 v2a_k 0  1.5K tc1=0 tc2=0 
+R28 od1_coupled od_level_top  100K tc1=0 tc2=0 
+R29 od_level_w v2b_g  180K tc1=0 tc2=0 
+R30 b4 v2b_p  100K tc1=0 tc2=0 
+R31 v2b_k 0  1.5K tc1=0 tc2=0 
+R32 od2_coupled od_ratio_top  150K tc1=0 tc2=0 
+
+
+
+
+XSK2A v2a_p v2a_g v2a_k AX7_valve
+XSK2B v2b_p v2b_g v2b_k AX7_valve
+D2 od_coil_low relay_12v rect
+RJ4 pi_in send .05
+RK2coil relay_12v od_coil_low 960
+SK2AUP master_in clean_out ctl_rest 0 relay_sw
+SK2ADOWN master_in od_out relay_12v od_coil_low relay_sw
+SK2BUP od_in 0 ctl_rest 0 relay_sw
+SK2BDOWN od_in clean_out relay_12v od_coil_low relay_sw
+BK2rest ctl_rest 0 V={12-v(relay_12v,od_coil_low)}
+RRV6a master_in send {max(.001,(1Meg)*(1-(master)))}
+RRV6b send 0 {max(.001,(1Meg)*(master))}
+RRV7a od_trim_top od_trim_w {max(.001,(100k)*(1-(od_trim)))}
+RRV7b od_trim_w 0 {max(.001,(100k)*(od_trim))}
+RRV8a od_level_top od_level_w {max(.001,(250k)*(1-(od_level)))}
+RRV8b od_level_w 0 {max(.001,(250k)*(od_level))}
+RRV9a od_ratio_top od_out {max(.001,(100k)*(1-(od_ratio)))}
+RRV9b od_out 0 {max(.001,(100k)*(od_ratio))}
+.ENDS
+.SUBCKT inverter b3 bias ot_4_ohm pi_a_p pi_b_p pi_in power_grid_a power_grid_b 
+C24 pi_in pi_a_g  0.02U 
+C25 nfb_sum pi_b_g  0.1U 
+C26 presence_w 0  1.0U 
+C27 pi_a_p power_grid_a  0.1U 
+C28 pi_b_p power_grid_b  0.1U 
+
+R34 pi_tail nfb_sum  24K tc1=0 tc2=0 
+R35 pi_a_g pi_tail  1MEG tc1=0 tc2=0 
+R36 pi_k pi_tail  820 tc1=0 tc2=0 
+R37 pi_b_g pi_tail  1MEG tc1=0 tc2=0 
+R38 nfb_sum 0  390 tc1=0 tc2=0 
+R39 pi_a_p pi_bal_a  110K tc1=0 tc2=0 
+R40 pi_b_p pi_bal_b  120K tc1=0 tc2=0 
+R41 power_grid_a bias  220K tc1=0 tc2=0 
+R42 power_grid_b bias  220K tc1=0 tc2=0 
+
+
+XSK3A pi_a_p pi_a_g pi_k AX7_valve
+XSK3B pi_b_p pi_b_g pi_k AX7_valve
+R33 ot_4_ohm nfb_sum {fb_enable>.5 ? 4700 : 1e12}
+RRV10a pi_bal_a b3 {max(.001,(10k)*(1-(pi_balance)))}
+RRV10b b3 pi_bal_b {max(.001,(10k)*(pi_balance))}
+RRV11a nfb_sum presence_w {max(.001,(2k)*(1-(presence)))}
+RRV11b presence_w unconnected__rv11_padb_ {max(.001,(2k)*(presence))}
+.ENDS
+.SUBCKT BEAM_valve plate grid cathode screen 
+
+Xval plate grid cathode screen BEAM
+.ENDS
+.SUBCKT output b1 b2 ot_4_ohm power_grid_a power_grid_b speaker_out v4_k v5_k v6_k v7_k 
+
+R43 power_grid_a v4_g  5.1K tc1=0 tc2=0 
+R44 b2 v4_screen  470 tc1=0 tc2=0 
+R45 v4_k 0  1 tc1=0 tc2=0 
+R46 power_grid_a v5_g  5.1K tc1=0 tc2=0 
+R47 b2 v5_screen  470 tc1=0 tc2=0 
+R48 v5_k 0  1 tc1=0 tc2=0 
+R49 power_grid_b v6_g  5.1K tc1=0 tc2=0 
+R50 b2 v6_screen  470 tc1=0 tc2=0 
+R51 v6_k 0  1 tc1=0 tc2=0 
+R52 power_grid_b v7_g  5.1K tc1=0 tc2=0 
+R53 b2 v7_screen  470 tc1=0 tc2=0 
+R54 v7_k 0  1 tc1=0 tc2=0 
+
+XSK4 ot_plate_a v4_g v4_k v4_screen BEAM_valve
+XSK5 ot_plate_a v5_g v5_k v5_screen BEAM_valve
+XSK6 ot_plate_b v6_g v6_k v6_screen BEAM_valve
+XSK7 ot_plate_b v7_g v7_k v7_screen BEAM_valve
+
+
+Rload speaker_out 0 {load_ohms}
+RS104 speaker_out ot_4_ohm {contact(tap_ohms==4)}
+RS108 speaker_out ot_tap_mid {contact(tap_ohms==8)}
+RS1016 speaker_out ot_tap_up {contact(tap_ohms==16)}
+RotA ot_plate_a ota 35
+RotB ot_plate_b otb 35
+LotA ota b1 5
+LotB b1 otb 5
+Ls4 ot_4_ohm 0 .04
+Ls8 ot_tap_mid ot_4_ohm .006862915
+Ls16 ot_tap_up ot_tap_mid .01372583
+Kout LotA LotB Ls4 Ls8 Ls16 .9995
+.ENDS
+.SUBCKT high_voltage b1 b2 b3 b4 b5 bias_ac heater_a heater_b mains_sw_line 
+C37 hv_raw reservoir_mid  220U 
+C38 reservoir_mid 0  220U 
+C39 b2 0  22U 
+C40 b3 0  22U 
+C41 b4 0  22U 
+C42 b5 0  22U 
+
+
+
+
+
+
+
+R63 hv_raw reservoir_mid  270K tc1=0 tc2=0 
+R64 reservoir_mid 0  270K tc1=0 tc2=0 
+R65 b2 b3  2.2K tc1=0 tc2=0 
+R66 b3 b4  22K tc1=0 tc2=0 
+R67 b4 b5  2.2K tc1=0 tc2=0 
+
+
+
+
+D8 hv_ac_a hv_a_series fastrect
+D9 hv_a_series hv_raw fastrect
+D10 hv_ac_b hv_b_series fastrect
+D11 hv_b_series hv_raw fastrect
+RF1 mains_l mains_fused .01
+L1 b1 choke 4
+Rchoke choke b2 108
+Vline mains_l 0 SIN(0 {mains_rms*sqrt(2)} 60)
+RS8 mains_fused mains_sw_line .01
+RS9 hv_raw b1 {contact(standby_run)}
+EhtA ht_a_src 0 mains_sw_line 0 {ht_half/115.9}
+EhtB ht_b_src 0 mains_sw_line 0 {-ht_half/115.9}
+RhtA ht_a_src hv_ac_a 30
+RhtB ht_b_src hv_ac_b 30
+Ebias bias_ac 0 mains_sw_line 0 {bias_vac/115.9}
+Ehtr heater_a heater_b mains_sw_line 0 {6.3/115.9}
+Rhtr heater_a heater_b .9
+.ENDS
+.SUBCKT bias bias bias_ac heater_a heater_b 
+C35 0 bias_raw  47U 
+C36 0 bias  47U 
+
+R58 bias_ac bias_rect_k  {R58VAL} tc1=0 tc2=0 
+R59 bias_raw bias  {R59VAL} tc1=0 tc2=0 
+R60 bias_tail 0  {R60VAL} tc1=0 tc2=0 
+R61 heater_b 0  120 tc1=0 tc2=0 
+R62 heater_a 0  120 tc1=0 tc2=0 
+
+D7 bias_raw bias_rect_k rect
+RRV12a bias rv12_slider {max(.001,(biaspot)*(1-(1-biaspos)))}
+RRV12b rv12_slider bias_tail {max(.001,(biaspot)*(1-biaspos))}
+RRV12w rv12_slider bias {contact(1-wiper_open)}
+.ENDS
+.SUBCKT relays mains_sw_line od_coil_low pab_coil_low relay_12v 
+C29 od_coil_low 0  0.1U 
+C30 pab_coil_low pab_return  0.1U 
+C31 od_return 0  0.1U 
+C32 pab_return 0  0.1U 
+C33 relay_raw 0  1000U 
+C34 relay_12v 0  1000U 
+
+
+
+
+
+
+
+R55 relay_12v od_led_feed  1K tc1=0 tc2=0 
+R56 relay_12v pab_led_feed  1K tc1=0 tc2=0 
+R57 relay_12v panel_led_a  1K tc1=0 tc2=0 
+
+
+
+
+
+
+D3 relay_ac_b relay_raw rect
+D4 relay_ac_a relay_raw rect
+D5 0 relay_ac_b rect
+D6 0 relay_ac_a rect
+DLED1 panel_led_a 0 pilot
+DLED2 od_led_feed od_return pilot
+DLED3 pab_led_feed pab_return pilot
+RS4 od_coil_low od_return .05
+RS5 pab_coil_low pab_return .05
+RS6 0 od_return {contact(od_on)}
+RS7 0 pab_return {contact(pab_on)}
+Et2 ra relay_ac_b mains_sw_line 0 {12/115.9}
+Rt2 ra relay_ac_a 3
+Rt2ref relay_ac_b 0 1g
+Bu1 reg 0 V={max(0,min(12,v(relay_raw)-2))}
+Ru1 reg relay_12v 0.15
+Ru1q relay_raw 0 3k
+.ENDS
+.PARAM mains_rms = 120
+.PARAM ht_half = 348
+.PARAM bias_vac = 60
+.PARAM r58val = 470
+.PARAM r59val = 10k
+.PARAM r60val = 15k
+.PARAM biaspot = 10k
+.PARAM biaspos = .5
+.PARAM wiper_open = 0
+.PARAM fet_r19 = 8.2k
+.PARAM fet_rs = 3k
+.PARAM od_entry = 220k
+.PARAM fet_input = 0
+.PARAM od_on = 0
+.PARAM pab_on = 0
+.PARAM rock = 1
+.PARAM midboost = 0
+.PARAM bright = 0
+.PARAM master = .25
+.PARAM volume = .5
+.PARAM treble = .5
+.PARAM middle = .5
+.PARAM bass = .5
+.PARAM od_trim = .35
+.PARAM od_level = .5
+.PARAM od_ratio = .5
+.PARAM fet_trim = .5
+.PARAM pi_balance = .5
+.PARAM presence = .5
+.PARAM tap_ohms = 4
+.PARAM load_ohms = 4
+.PARAM standby_run = 1
+.PARAM drive_v = .01
+.PARAM drive_hz = 1000
+.PARAM fb_enable = 1
+.PARAM trace_od = 1
+XStage1 b5 clean_out fet_out normal_in v1a_p volume_w clean
+XStage2 pab_coil_low relay_12v v1a_p volume_w tone
+XStage3 b5 fet_d fet_in fet_out fet_vdd fet
+XStage4 b4 clean_out od_coil_low od_out pi_in relay_12v send overdrive
+XStage5 b3 bias ot_4_ohm pi_a_p pi_b_p pi_in power_grid_a power_grid_b inverter
+XStage6 b1 b2 ot_4_ohm power_grid_a power_grid_b speaker_out v4_k v5_k v6_k v7_k output
+XStage7 b1 b2 b3 b4 b5 bias_ac heater_a heater_b mains_sw_line high_voltage
+XStage8 bias bias_ac heater_a heater_b bias
+XStage9 mains_sw_line od_coil_low pab_coil_low relay_12v relays
+
+
+
+VInputReturn input_return 0 DC 0
+Vguitar guitar input_return SIN(0 {drive_v} {drive_hz} 7.8)
+Rpickup guitar jack_drive 10k
+Rnormal jack_drive normal_in {contact(1-fet_input)}
+Rfet jack_drive fet_in {contact(fet_input)}
+.options method=gear reltol=.001 abstol=1e-10 vntol=2u
+.csparam old_od={od_on}
+.csparam path_setting={trace_od}
+
+.control
+
+set numdgt=8
+tran 25u 8.05 7.7 50u
+meas tran bias_v AVG v(bias) from=7.75 to=7.8
+meas tran bplus_v AVG v(b1) from=7.75 to=7.8
+meas tran cathode_v AVG v(v4_k) from=7.75 to=7.8
+let inphase = v(speaker_out)*sin(2*pi*1000*time)
+let quadrature = v(speaker_out)*cos(2*pi*1000*time)
+meas tran out_s AVG inphase from=8 to=8.05
+meas tran out_c AVG quadrature from=8 to=8.05
+let output_1khz_vrms = sqrt(2*(out_s^2+out_c^2))
+print output_1khz_vrms
+let speaker_v=v(speaker_out)
+let bias_rail_v=v(bias)
+write custom#amp#.plot speaker_v bias_rail_v v(normal_in) v(fet_in) v(fet_d) v(fet_vdd) v(clean_out) v(od_out) v(send) v(pi_in) v(pi_a_p) v(pi_b_p) v(power_grid_a) v(power_grid_b) v(speaker_out) v(bias) v(b1) v(b2) v(b3) v(b4) v(b5) v(v4_k) v(v5_k) v(v6_k) v(v7_k) v(relay_12v)
+destroy all
+reset
+
+let const.restore_od=old_od
+alterparam od_on=$&path_setting
+reset
+save all @b.xstage6.xsk4.xval.bp[i] @b.xstage6.xsk5.xval.bp[i] @b.xstage6.xsk6.xval.bp[i] @b.xstage6.xsk7.xval.bp[i]
+tran 5u 8.049 8.04395 20u
+let x_jack=v(jack_drive)
+let x_speaker=v(speaker_out)
+let x_v1a_plate=v(v1a_p)
+let x_volume_wiper=v(volume_w)
+let x_v1b_plate=v(xstage1.v1b_p)
+let x_od_entry=v(xstage4.od_in)
+let x_v2a_grid=v(xstage4.v2a_g)
+let x_v2a_plate=v(xstage4.v2a_p)
+let x_v2b_grid=v(xstage4.v2b_g)
+let x_v2b_plate=v(xstage4.v2b_p)
+let x_od_out=v(od_out)
+let x_pi_in=v(pi_in)
+let x_pi_a=v(pi_a_p)
+let x_pi_b=v(pi_b_p)
+let x_pi_diff=v(pi_a_p,pi_b_p)
+let x_ot_a=v(xstage6.ot_plate_a,b1)
+let x_ot_b=v(xstage6.ot_plate_b,b1)
+let x_ot_diff=v(xstage6.ot_plate_a,xstage6.ot_plate_b)
+let x_g4=v(xstage6.v4_g,v4_k)
+let x_i4=1000*@b.xstage6.xsk4.xval.bp[i]
+let x_g5=v(xstage6.v5_g,v5_k)
+let x_i5=1000*@b.xstage6.xsk5.xval.bp[i]
+let x_g6=v(xstage6.v6_g,v6_k)
+let x_i6=1000*@b.xstage6.xsk6.xval.bp[i]
+let x_g7=v(xstage6.v7_g,v7_k)
+let x_i7=1000*@b.xstage6.xsk7.xval.bp[i]
+let x_fet_out=v(fet_out)
+let const.ms=(time-8.044)*1000
+meas tran path_dc AVG x_jack from=8.044 to=8.049
+let const.jack=x_jack-path_dc
+meas tran path_dc AVG x_speaker from=8.044 to=8.049
+let const.speaker=x_speaker-path_dc
+meas tran path_dc AVG x_v1a_plate from=8.044 to=8.049
+let const.v1a_plate=x_v1a_plate-path_dc
+meas tran path_dc AVG x_volume_wiper from=8.044 to=8.049
+let const.volume_wiper=x_volume_wiper-path_dc
+meas tran path_dc AVG x_v1b_plate from=8.044 to=8.049
+let const.v1b_plate=x_v1b_plate-path_dc
+meas tran path_dc AVG x_od_entry from=8.044 to=8.049
+let const.od_entry=x_od_entry-path_dc
+meas tran path_dc AVG x_v2a_grid from=8.044 to=8.049
+let const.v2a_grid=x_v2a_grid-path_dc
+meas tran path_dc AVG x_v2a_plate from=8.044 to=8.049
+let const.v2a_plate=x_v2a_plate-path_dc
+meas tran path_dc AVG x_v2b_grid from=8.044 to=8.049
+let const.v2b_grid=x_v2b_grid-path_dc
+meas tran path_dc AVG x_v2b_plate from=8.044 to=8.049
+let const.v2b_plate=x_v2b_plate-path_dc
+meas tran path_dc AVG x_od_out from=8.044 to=8.049
+let const.od_out=x_od_out-path_dc
+meas tran path_dc AVG x_pi_in from=8.044 to=8.049
+let const.pi_in=x_pi_in-path_dc
+meas tran path_dc AVG x_pi_a from=8.044 to=8.049
+let const.pi_a=x_pi_a-path_dc
+meas tran path_dc AVG x_pi_b from=8.044 to=8.049
+let const.pi_b=x_pi_b-path_dc
+meas tran path_dc AVG x_pi_diff from=8.044 to=8.049
+let const.pi_diff=x_pi_diff-path_dc
+meas tran path_dc AVG x_ot_a from=8.044 to=8.049
+let const.ot_a=x_ot_a-path_dc
+meas tran path_dc AVG x_ot_b from=8.044 to=8.049
+let const.ot_b=x_ot_b-path_dc
+meas tran path_dc AVG x_ot_diff from=8.044 to=8.049
+let const.ot_diff=x_ot_diff-path_dc
+meas tran path_dc AVG x_g4 from=8.044 to=8.049
+let const.g4=x_g4-path_dc
+meas tran path_dc AVG x_i4 from=8.044 to=8.049
+let const.i4=x_i4-path_dc
+meas tran path_dc AVG x_g5 from=8.044 to=8.049
+let const.g5=x_g5-path_dc
+meas tran path_dc AVG x_i5 from=8.044 to=8.049
+let const.i5=x_i5-path_dc
+meas tran path_dc AVG x_g6 from=8.044 to=8.049
+let const.g6=x_g6-path_dc
+meas tran path_dc AVG x_i6 from=8.044 to=8.049
+let const.i6=x_i6-path_dc
+meas tran path_dc AVG x_g7 from=8.044 to=8.049
+let const.g7=x_g7-path_dc
+meas tran path_dc AVG x_i7 from=8.044 to=8.049
+let const.i7=x_i7-path_dc
+meas tran path_dc AVG x_fet_out from=8.044 to=8.049
+let const.fet_out=x_fet_out-path_dc
+setplot const
+let pair45=i4+i5
+let pair67=i6+i7
+setscale ms
+write custom#path#.plot jack speaker v1a_plate volume_wiper v1b_plate od_entry v2a_grid v2a_plate v2b_grid v2b_plate od_out pi_in pi_a pi_b pi_diff ot_a ot_b ot_diff g4 i4 g5 i5 g6 i6 g7 i7 pair45 pair67 fet_out
+alterparam od_on=$&restore_od
+destroy all
+reset
+destroy all
+reset
+
+set numdgt=12
+alterparam drive_v=0
+reset
+save v(b1) v(b2) v(b3) v(b4) v(b5) v(bias) v(xstage8.bias_raw) v(relay_12v) v(heater_a) v(heater_b) v(bias_ac) v(xstage1.v1b_p) v(xstage1.v1b_g) v(xstage1.v1b_k) v(v1a_p) v(xstage1.v1a_g) v(xstage1.v1a_k) v(xstage4.v2b_p) v(xstage4.v2b_g) v(xstage4.v2b_k) v(xstage4.v2a_p) v(xstage4.v2a_g) v(xstage4.v2a_k) v(pi_b_p) v(xstage5.pi_b_g) v(xstage5.pi_k) v(pi_a_p) v(xstage5.pi_a_g) v(xstage6.ot_plate_a) v(xstage6.v4_screen) v(xstage6.v4_g) v(v4_k) v(xstage6.v5_screen) v(xstage6.v5_g) v(v5_k) v(xstage6.ot_plate_b) v(xstage6.v6_screen) v(xstage6.v6_g) v(v6_k) v(xstage6.v7_screen) v(xstage6.v7_g) v(v7_k)
+tran .1 60 0 150u
+let q0=integ(v(b1))
+let q1=integ(v(b2))
+let q2=integ(v(b3))
+let q3=integ(v(b4))
+let q4=integ(v(b5))
+let q5=integ(v(bias))
+let q6=integ(v(xstage8.bias_raw))
+let q7=integ(v(relay_12v))
+let q8=integ((v(heater_a))^2)
+let q9=integ((v(heater_b))^2)
+let q10=integ((v(heater_a,heater_b))^2)
+let q11=integ((v(bias_ac))^2)
+let q12=integ(v(xstage1.v1b_p))
+let q13=integ(v(xstage1.v1b_g))
+let q14=integ(v(xstage1.v1b_k))
+let q15=integ(v(v1a_p))
+let q16=integ(v(xstage1.v1a_g))
+let q17=integ(v(xstage1.v1a_k))
+let q18=integ(v(xstage4.v2b_p))
+let q19=integ(v(xstage4.v2b_g))
+let q20=integ(v(xstage4.v2b_k))
+let q21=integ(v(xstage4.v2a_p))
+let q22=integ(v(xstage4.v2a_g))
+let q23=integ(v(xstage4.v2a_k))
+let q24=integ(v(pi_b_p))
+let q25=integ(v(xstage5.pi_b_g))
+let q26=integ(v(xstage5.pi_k))
+let q27=integ(v(pi_a_p))
+let q28=integ(v(xstage5.pi_a_g))
+let q29=integ(v(xstage5.pi_k))
+let q30=integ(v(xstage6.ot_plate_a))
+let q31=integ(v(xstage6.v4_screen))
+let q32=integ(v(xstage6.v4_g))
+let q33=integ(v(v4_k))
+let q34=integ(v(xstage6.ot_plate_a))
+let q35=integ(v(xstage6.v5_screen))
+let q36=integ(v(xstage6.v5_g))
+let q37=integ(v(v5_k))
+let q38=integ(v(xstage6.ot_plate_b))
+let q39=integ(v(xstage6.v6_screen))
+let q40=integ(v(xstage6.v6_g))
+let q41=integ(v(v6_k))
+let q42=integ(v(xstage6.ot_plate_b))
+let q43=integ(v(xstage6.v7_screen))
+let q44=integ(v(xstage6.v7_g))
+let q45=integ(v(v7_k))
+linearize q0 q1 q2 q3 q4 q5 q6 q7 q8 q9 q10 q11 q12 q13 q14 q15 q16 q17 q18 q19 q20 q21 q22 q23 q24 q25 q26 q27 q28 q29 q30 q31 q32 q33 q34 q35 q36 q37 q38 q39 q40 q41 q42 q43 q44 q45
+let blocks=length(time)-1
+set oldlin=$curplot
+setplot const
+compose railsidx values 1 2 3 4 5 6 7 8 9 10 11 12
+let const.supply_v=vector(12)
+let const.supply_s=vector(12)
+compose triodesidx values 1 2 3 6 7 8
+let const.v1_v=vector(6)
+let const.v1_s=vector(6)
+let const.v2_v=vector(6)
+let const.v2_s=vector(6)
+let const.v3_v=vector(6)
+let const.v3_s=vector(6)
+compose poweridx values 3 4 5 8
+let const.v4_v=vector(4)
+let const.v4_s=vector(4)
+let const.v5_v=vector(4)
+let const.v5_s=vector(4)
+let const.v6_v=vector(4)
+let const.v6_s=vector(4)
+let const.v7_v=vector(4)
+let const.v7_s=vector(4)
+setplot $oldlin
+let idx=0
+foreach q q0 q1 q2 q3 q4 q5 q6 q7 q8 q9 q10 q11 q12 q13 q14 q15 q16 q17 q18 q19 q20 q21 q22 q23 q24 q25 q26 q27 q28 q29 q30 q31 q32 q33 q34 q35 q36 q37 q38 q39 q40 q41 q42 q43 q44 q45
+let running=$q
+let final=running[blocks]-running[blocks-10]
+if idx >= 8 and idx <= 11
+let final=sqrt(abs(final))
+end
+let tol=0.01*abs(final)
+if tol < .001
+let tol=.001
+end
+let when_s=.1
+let j=1
+while j <= blocks
+let level=10*(running[j]-running[j-1])
+if idx >= 8 and idx <= 11
+let level=sqrt(abs(level))
+end
+if abs(level-final) > tol
+let when_s=(j+1)/10
+end
+let j=j+1
+end
+if when_s > 55
+let when_s=-1
+end
+if idx = 0
+let const.supply_v[0]=final
+let const.supply_s[0]=when_s
+end
+if idx = 1
+let const.supply_v[1]=final
+let const.supply_s[1]=when_s
+end
+if idx = 2
+let const.supply_v[2]=final
+let const.supply_s[2]=when_s
+end
+if idx = 3
+let const.supply_v[3]=final
+let const.supply_s[3]=when_s
+end
+if idx = 4
+let const.supply_v[4]=final
+let const.supply_s[4]=when_s
+end
+if idx = 5
+let const.supply_v[5]=final
+let const.supply_s[5]=when_s
+end
+if idx = 6
+let const.supply_v[6]=final
+let const.supply_s[6]=when_s
+end
+if idx = 7
+let const.supply_v[7]=final
+let const.supply_s[7]=when_s
+end
+if idx = 8
+let const.supply_v[8]=final
+let const.supply_s[8]=when_s
+end
+if idx = 9
+let const.supply_v[9]=final
+let const.supply_s[9]=when_s
+end
+if idx = 10
+let const.supply_v[10]=final
+let const.supply_s[10]=when_s
+end
+if idx = 11
+let const.supply_v[11]=final
+let const.supply_s[11]=when_s
+end
+if idx = 12
+let const.v1_v[0]=final
+let const.v1_s[0]=when_s
+end
+if idx = 13
+let const.v1_v[1]=final
+let const.v1_s[1]=when_s
+end
+if idx = 14
+let const.v1_v[2]=final
+let const.v1_s[2]=when_s
+end
+if idx = 15
+let const.v1_v[3]=final
+let const.v1_s[3]=when_s
+end
+if idx = 16
+let const.v1_v[4]=final
+let const.v1_s[4]=when_s
+end
+if idx = 17
+let const.v1_v[5]=final
+let const.v1_s[5]=when_s
+end
+if idx = 18
+let const.v2_v[0]=final
+let const.v2_s[0]=when_s
+end
+if idx = 19
+let const.v2_v[1]=final
+let const.v2_s[1]=when_s
+end
+if idx = 20
+let const.v2_v[2]=final
+let const.v2_s[2]=when_s
+end
+if idx = 21
+let const.v2_v[3]=final
+let const.v2_s[3]=when_s
+end
+if idx = 22
+let const.v2_v[4]=final
+let const.v2_s[4]=when_s
+end
+if idx = 23
+let const.v2_v[5]=final
+let const.v2_s[5]=when_s
+end
+if idx = 24
+let const.v3_v[0]=final
+let const.v3_s[0]=when_s
+end
+if idx = 25
+let const.v3_v[1]=final
+let const.v3_s[1]=when_s
+end
+if idx = 26
+let const.v3_v[2]=final
+let const.v3_s[2]=when_s
+end
+if idx = 27
+let const.v3_v[3]=final
+let const.v3_s[3]=when_s
+end
+if idx = 28
+let const.v3_v[4]=final
+let const.v3_s[4]=when_s
+end
+if idx = 29
+let const.v3_v[5]=final
+let const.v3_s[5]=when_s
+end
+if idx = 30
+let const.v4_v[0]=final
+let const.v4_s[0]=when_s
+end
+if idx = 31
+let const.v4_v[1]=final
+let const.v4_s[1]=when_s
+end
+if idx = 32
+let const.v4_v[2]=final
+let const.v4_s[2]=when_s
+end
+if idx = 33
+let const.v4_v[3]=final
+let const.v4_s[3]=when_s
+end
+if idx = 34
+let const.v5_v[0]=final
+let const.v5_s[0]=when_s
+end
+if idx = 35
+let const.v5_v[1]=final
+let const.v5_s[1]=when_s
+end
+if idx = 36
+let const.v5_v[2]=final
+let const.v5_s[2]=when_s
+end
+if idx = 37
+let const.v5_v[3]=final
+let const.v5_s[3]=when_s
+end
+if idx = 38
+let const.v6_v[0]=final
+let const.v6_s[0]=when_s
+end
+if idx = 39
+let const.v6_v[1]=final
+let const.v6_s[1]=when_s
+end
+if idx = 40
+let const.v6_v[2]=final
+let const.v6_s[2]=when_s
+end
+if idx = 41
+let const.v6_v[3]=final
+let const.v6_s[3]=when_s
+end
+if idx = 42
+let const.v7_v[0]=final
+let const.v7_s[0]=when_s
+end
+if idx = 43
+let const.v7_v[1]=final
+let const.v7_s[1]=when_s
+end
+if idx = 44
+let const.v7_v[2]=final
+let const.v7_s[2]=when_s
+end
+if idx = 45
+let const.v7_v[3]=final
+let const.v7_s[3]=when_s
+end
+let idx=idx+1
+end
+setplot const
+setscale railsidx
+write custom#rails#.plot supply_v supply_s
+setscale triodesidx
+write custom#triodes#.plot v1_v v1_s v2_v v2_s v3_v v3_s
+setscale poweridx
+write custom#power#.plot v4_v v4_s v5_v v5_s v6_v v6_s v7_v v7_s
+destroy all
+reset
+destroy all
+reset
+
+exit
+.endc
+.END

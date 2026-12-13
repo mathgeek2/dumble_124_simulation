@@ -1,0 +1,117 @@
+<Qucs Schematic 26.2.0>
+<Properties>
+  <View=0,0,1850,1490,1,0,0>
+  <Grid=5,5,1>
+  <DataSet=Shutdown_TAG.dat>
+  <DataDisplay=Shutdown_TAG.sch>
+  <OpenDisplay=0>
+  <RunScript=0>
+  <showFrame=0>
+</Properties>
+<Symbol>
+
+</Symbol>
+<Components>
+</Components>
+<Wires>
+</Wires>
+<Diagrams>
+  <Rect 100 435 730 300 3 #c0c0c0 1 00 0 0 1 5 1 0 50 500 1 0 1 1 315 0 225 0 0 0 "Seconds after S8 opens" "Voltage (V)" "">
+    <"ngspice/hot.c37" #623586 2 3 0 0 0>
+    <"ngspice/hot.c38" #c57512 2 3 0 0 0>
+    <"ngspice/hot.c39" #174c87 2 3 0 0 0>
+    <"ngspice/hot.c40" #b83e3e 2 3 0 0 0>
+    <"ngspice/hot.c41" #268052 2 3 0 0 0>
+    <"ngspice/hot.c42" #126b80 2 3 0 0 0>
+    <"ngspice/hot.b1" #322f39 2 3 0 0 0>
+  </Rect>
+  <Rect 100 910 730 300 3 #c0c0c0 1 00 0 0 60 300 1 0 50 500 1 0 1 1 315 0 225 0 0 0 "Seconds after S8 opens" "Voltage (V)" "">
+    <"ngspice/hot.c37" #623586 2 3 0 0 0>
+    <"ngspice/hot.c38" #c57512 2 3 0 0 0>
+    <"ngspice/hot.c39" #174c87 2 3 0 0 0>
+    <"ngspice/hot.c40" #b83e3e 2 3 0 0 0>
+    <"ngspice/hot.c41" #268052 2 3 0 0 0>
+    <"ngspice/hot.c42" #126b80 2 3 0 0 0>
+    <"ngspice/hot.b1" #322f39 2 3 0 0 0>
+  </Rect>
+  <Rect 100 1385 730 300 3 #c0c0c0 1 00 0 0 60 300 1 0 50 500 1 0 1 1 315 0 225 0 0 0 "Seconds after S8 opens" "Voltage (V)" "">
+    <"ngspice/hot.c35" #623586 2 3 0 0 0>
+    <"ngspice/hot.c36" #c57512 2 3 0 0 0>
+    <"ngspice/hot.c33" #174c87 2 3 0 0 0>
+    <"ngspice/hot.c34" #b83e3e 2 3 0 0 0>
+    <"ngspice/hot.c13" #268052 2 3 0 0 0>
+  </Rect>
+  <Rect 1000 435 730 300 3 #c0c0c0 1 00 0 0 1 5 1 0 50 500 1 0 1 1 315 0 225 0 0 0 "Seconds after S8 opens" "Voltage (V)" "">
+    <"ngspice/cutoff.c37" #623586 2 3 0 0 0>
+    <"ngspice/cutoff.c38" #c57512 2 3 0 0 0>
+    <"ngspice/cutoff.c39" #174c87 2 3 0 0 0>
+    <"ngspice/cutoff.c40" #b83e3e 2 3 0 0 0>
+    <"ngspice/cutoff.c41" #268052 2 3 0 0 0>
+    <"ngspice/cutoff.c42" #126b80 2 3 0 0 0>
+    <"ngspice/cutoff.b1" #322f39 2 3 0 0 0>
+  </Rect>
+  <Rect 1000 910 730 300 3 #c0c0c0 1 00 0 0 60 300 1 0 50 500 1 0 1 1 315 0 225 0 0 0 "Seconds after S8 opens" "Voltage (V)" "">
+    <"ngspice/cutoff.c37" #623586 2 3 0 0 0>
+    <"ngspice/cutoff.c38" #c57512 2 3 0 0 0>
+    <"ngspice/cutoff.c39" #174c87 2 3 0 0 0>
+    <"ngspice/cutoff.c40" #b83e3e 2 3 0 0 0>
+    <"ngspice/cutoff.c41" #268052 2 3 0 0 0>
+    <"ngspice/cutoff.c42" #126b80 2 3 0 0 0>
+    <"ngspice/cutoff.b1" #322f39 2 3 0 0 0>
+  </Rect>
+  <Rect 1000 1385 730 300 3 #c0c0c0 1 00 0 0 60 300 1 0 50 500 1 0 1 1 315 0 225 0 0 0 "Seconds after S8 opens" "Voltage (V)" "">
+    <"ngspice/cutoff.c35" #623586 2 3 0 0 0>
+    <"ngspice/cutoff.c36" #c57512 2 3 0 0 0>
+    <"ngspice/cutoff.c33" #174c87 2 3 0 0 0>
+    <"ngspice/cutoff.c34" #b83e3e 2 3 0 0 0>
+    <"ngspice/cutoff.c13" #268052 2 3 0 0 0>
+  </Rect>
+</Diagrams>
+<Paintings>
+  <Text 100 15 18 #244158 0 "Hot-tube model">
+  <Text 100 85 13 #244158 0 "B+ | first 5 seconds">
+  <Text 100 500 11 #623586 0 "C37">
+  <Text 203 500 11 #c57512 0 "C38">
+  <Text 306 500 11 #174c87 0 "C39">
+  <Text 409 500 11 #b83e3e 0 "C40">
+  <Text 512 500 11 #268052 0 "C41">
+  <Text 615 500 11 #126b80 0 "C42">
+  <Text 718 500 11 #322f39 0 "B1">
+  <Text 100 560 13 #244158 0 "B+ | full 5 minutes">
+  <Text 100 975 11 #623586 0 "C37">
+  <Text 203 975 11 #c57512 0 "C38">
+  <Text 306 975 11 #174c87 0 "C39">
+  <Text 409 975 11 #b83e3e 0 "C40">
+  <Text 512 975 11 #268052 0 "C41">
+  <Text 615 975 11 #126b80 0 "C42">
+  <Text 718 975 11 #322f39 0 "B1">
+  <Text 100 1035 13 #244158 0 "Bias, relay and FET filters | full 5 minutes">
+  <Text 100 1450 11 #623586 0 "C35">
+  <Text 203 1450 11 #c57512 0 "C36">
+  <Text 306 1450 11 #174c87 0 "C33">
+  <Text 409 1450 11 #b83e3e 0 "C34">
+  <Text 512 1450 11 #268052 0 "C13">
+  <Text 1000 15 18 #244158 0 "Immediate tube cutoff">
+  <Text 1000 85 13 #244158 0 "B+ | first 5 seconds">
+  <Text 1000 500 11 #623586 0 "C37">
+  <Text 1103 500 11 #c57512 0 "C38">
+  <Text 1206 500 11 #174c87 0 "C39">
+  <Text 1309 500 11 #b83e3e 0 "C40">
+  <Text 1412 500 11 #268052 0 "C41">
+  <Text 1515 500 11 #126b80 0 "C42">
+  <Text 1618 500 11 #322f39 0 "B1">
+  <Text 1000 560 13 #244158 0 "B+ | full 5 minutes">
+  <Text 1000 975 11 #623586 0 "C37">
+  <Text 1103 975 11 #c57512 0 "C38">
+  <Text 1206 975 11 #174c87 0 "C39">
+  <Text 1309 975 11 #b83e3e 0 "C40">
+  <Text 1412 975 11 #268052 0 "C41">
+  <Text 1515 975 11 #126b80 0 "C42">
+  <Text 1618 975 11 #322f39 0 "B1">
+  <Text 1000 1035 13 #244158 0 "Bias, relay and FET filters | full 5 minutes">
+  <Text 1000 1450 11 #623586 0 "C35">
+  <Text 1103 1450 11 #c57512 0 "C36">
+  <Text 1206 1450 11 #174c87 0 "C33">
+  <Text 1309 1450 11 #b83e3e 0 "C34">
+  <Text 1412 1450 11 #268052 0 "C13">
+</Paintings>

@@ -1,0 +1,149 @@
+<Qucs Schematic 26.2.0>
+<Properties>
+  <View=0,0,1930,3980,1,0,0>
+  <Grid=5,5,1>
+  <DataSet=Full_124.dat>
+  <DataDisplay=Full_124.sch>
+  <OpenDisplay=0>
+  <RunScript=0>
+  <showFrame=0>
+</Properties>
+<Symbol>
+
+</Symbol>
+<Components>
+</Components>
+<Wires>
+</Wires>
+<Diagrams>
+  <Rect 85 425 720 325 3 #c0c0c0 1 00 0 8.044 0.001 8.049 1 -5 1 5 1 -5 1 5 315 0 225 0 0 0 "Time (s)" "Speaker (V)" "">
+    <"ngspice/amp.tran.v(speaker_out)" #246091 2 3 0 0 0>
+  </Rect>
+  <Rect 1030 425 720 325 3 #c0c0c0 1 00 0 7.72 0.02 7.80 0 -50.685 0.002 -50.675 1 -55 1 -40 315 0 225 0 0 0 "Time (s)" "BIAS (V)" "">
+    <"ngspice/amp.tran.v(bias)" #20837e 2 3 0 0 0>
+  </Rect>
+  <Tab 85 1020 1690 350 3 #c0c0c0 1 00 1 0 1 1 1 0 1 1 1 0 1 1 315 0 225 1 0 0 "" "" "">
+    <"ngspice/rails.supply_v" #244158 0 6 1 0 0 0>
+    <"ngspice/rails.supply_s" #244158 0 6 1 0 0 0>
+  </Tab>
+  <Tab 85 1400 1690 220 3 #c0c0c0 1 00 1 0 1 1 1 0 1 1 1 0 1 1 315 0 225 1 0 0 "" "" "">
+    <"ngspice/triodes.v1_v" #244158 0 6 1 0 0 0>
+    <"ngspice/triodes.v1_s" #244158 0 6 1 0 0 0>
+    <"ngspice/triodes.v2_v" #244158 0 6 1 0 0 0>
+    <"ngspice/triodes.v2_s" #244158 0 6 1 0 0 0>
+    <"ngspice/triodes.v3_v" #244158 0 6 1 0 0 0>
+    <"ngspice/triodes.v3_s" #244158 0 6 1 0 0 0>
+  </Tab>
+  <Tab 85 1680 1690 170 3 #c0c0c0 1 00 1 0 1 1 1 0 1 1 1 0 1 1 315 0 225 1 0 0 "" "" "">
+    <"ngspice/power.v4_v" #244158 0 6 1 0 0 0>
+    <"ngspice/power.v4_s" #244158 0 6 1 0 0 0>
+    <"ngspice/power.v5_v" #244158 0 6 1 0 0 0>
+    <"ngspice/power.v5_s" #244158 0 6 1 0 0 0>
+    <"ngspice/power.v6_v" #244158 0 6 1 0 0 0>
+    <"ngspice/power.v6_s" #244158 0 6 1 0 0 0>
+    <"ngspice/power.v7_v" #244158 0 6 1 0 0 0>
+    <"ngspice/power.v7_s" #244158 0 6 1 0 0 0>
+  </Tab>
+  <Rect 130 2255 685 315 3 #c0c0c0 1 00 0 0 1 5 1 -0.012 .004 .012 1 -20 5 20 315 0 225 0 0 0 "Time (ms)" "Input (V)" "Speaker (V)">
+    <"ngspice/path.jack" #185b9c 2 3 0 0 0>
+    <"ngspice/path.speaker" #be492f 2 3 0 0 1>
+  </Rect>
+  <Rect 1055 2255 685 315 3 #c0c0c0 1 00 0 0 1 5 0 -4 1 4 0 -80 20 80 315 0 225 0 0 0 "Time (ms)" "Stage signal (V)" "High swing (V)">
+    <"ngspice/path.jack" #185b9c 2 3 0 0 0>
+    <"ngspice/path.v1a_plate" #be492f 2 3 0 0 0>
+    <"ngspice/path.volume_wiper" #188060 2 3 0 0 0>
+    <"ngspice/path.v1b_plate" #854ca1 2 3 0 0 0>
+    <"ngspice/path.od_entry" #bd7012 2 3 0 0 0>
+    <"ngspice/path.fet_out" #404f69 2 3 0 0 0>
+  </Rect>
+  <Rect 130 2790 685 315 3 #c0c0c0 1 00 0 0 1 5 0 -4 1 4 0 -80 20 80 315 0 225 0 0 0 "Time (ms)" "Stage signal (V)" "High swing (V)">
+    <"ngspice/path.od_entry" #185b9c 2 3 0 0 0>
+    <"ngspice/path.v2a_grid" #be492f 2 3 0 0 0>
+    <"ngspice/path.v2a_plate" #188060 2 3 0 0 1>
+    <"ngspice/path.v2b_grid" #854ca1 2 3 0 0 0>
+    <"ngspice/path.v2b_plate" #bd7012 2 3 0 0 1>
+    <"ngspice/path.od_out" #404f69 2 3 0 0 1>
+    <"ngspice/path.pi_in" #bc3b81 2 3 0 0 0>
+    <"ngspice/path.g4" #167d91 2 3 0 0 1>
+    <"ngspice/path.g6" #776117 2 3 0 0 1>
+  </Rect>
+  <Rect 1055 2790 685 315 3 #c0c0c0 1 00 0 0 1 5 1 -120 40 120 1 -4 1 4 315 0 225 0 0 0 "Time (ms)" "Plate signal (V)" "Input (V)">
+    <"ngspice/path.pi_in" #185b9c 2 3 0 0 1>
+    <"ngspice/path.pi_a" #be492f 2 3 0 0 0>
+    <"ngspice/path.pi_b" #188060 2 3 0 0 0>
+    <"ngspice/path.pi_diff" #854ca1 2 3 0 0 0>
+  </Rect>
+  <Rect 130 3325 685 315 3 #c0c0c0 1 00 0 0 1 5 1 -60 20 60 1 -120 40 120 315 0 225 0 0 0 "Time (ms)" "Grid to cathode (V)" "Plate current (mA AC)">
+    <"ngspice/path.g4" #185b9c 2 3 0 0 0>
+    <"ngspice/path.g5" #be492f 2 3 0 0 0>
+    <"ngspice/path.g6" #188060 2 3 0 0 0>
+    <"ngspice/path.g7" #854ca1 2 3 0 0 0>
+    <"ngspice/path.i4" #bd7012 2 3 0 0 1>
+    <"ngspice/path.i5" #404f69 2 3 0 0 1>
+    <"ngspice/path.i6" #bc3b81 2 3 0 0 1>
+    <"ngspice/path.i7" #167d91 2 3 0 0 1>
+  </Rect>
+  <Rect 1055 3325 685 315 3 #c0c0c0 1 00 0 0 1 5 1 -250 50 250 1 -1 1 1 315 0 225 0 0 0 "Time (ms)" "Pair current (mA AC)" "">
+    <"ngspice/path.pair45" #185b9c 2 3 0 0 0>
+    <"ngspice/path.pair67" #be492f 2 3 0 0 0>
+  </Rect>
+  <Rect 130 3860 685 315 3 #c0c0c0 1 00 0 0 1 5 1 -500 100 500 1 -20 5 20 315 0 225 0 0 0 "Time (ms)" "Primary voltage (V)" "Speaker (V)">
+    <"ngspice/path.ot_a" #185b9c 2 3 0 0 0>
+    <"ngspice/path.ot_b" #be492f 2 3 0 0 0>
+    <"ngspice/path.ot_diff" #188060 2 3 0 0 0>
+    <"ngspice/path.speaker" #854ca1 2 3 0 0 1>
+  </Rect>
+</Diagrams>
+<Paintings>
+  <Text 85 620 15 #244158 0 "Idle supplies | row key below | volts and settling seconds">
+  <Text 85 1130 15 #244158 0 "V1-V3 triodes | rows are physical pin numbers | volts and settling seconds">
+  <Text 85 1460 15 #244158 0 "V4-V7 output tubes | rows are physical pin numbers | volts and settling seconds">
+  <Text 85 1040 12 #244158 0 "1-5: B+1 through B+5 | 6: bias rail | 7: raw bias DC | 8: relay DC | 9/10: heater A/B to ground RMS | 11: heater A to B RMS | 12: bias tap RMS">
+  <Text 85 540 12 #244158 0 "Heaters: 12AX7 pins 4+5 to 9; 6L6 pins 2 to 7. Heater readings use the common winding; individual lead drops are omitted.">
+  <Text 85 490 14 #244158 0 "Silent startup | stable within 1% or 1 mV, whichever is larger | 0.1 s resolution | -1 = unconfirmed | heater warm-up omitted">
+  <Text 85 1760 20 #244158 0 "Signal path | input jack to speaker">
+  <Text 85 1805 12 #244158 0 "trace_od = 1 engages OD for these charts. Set to 0 for clean. AC traces are centered on their window mean. Time zero here is 8.044 s.">
+  <Text 85 1840 12 #244158 0 "L and R indicate the left and right axes. Charts 2 and 3 use identical scales. Matched tubes sharing a transformer half have overlapping traces.">
+  <Text 130 1895 15 #244158 0 "1. Input jack and speaker jack">
+  <Text 130 2320 11 #185b9c 0 "Input jack (L)">
+  <Text 375 2320 11 #be492f 0 "Speaker jack (R)">
+  <Text 1055 1895 15 #244158 0 "2. Clean channel to overdrive entry">
+  <Text 1055 2320 11 #185b9c 0 "Input jack (L)">
+  <Text 1300 2320 11 #be492f 0 "V1 pin 6 plate (L)">
+  <Text 1545 2320 11 #188060 0 "Volume wiper (L)">
+  <Text 1055 2345 11 #854ca1 0 "V1 pin 1 plate (L)">
+  <Text 1300 2345 11 #bd7012 0 "OD entry (L)">
+  <Text 130 2430 15 #244158 0 "3. Overdrive entry to the power section">
+  <Text 130 2855 11 #185b9c 0 "OD entry (L)">
+  <Text 375 2855 11 #be492f 0 "V2 pin 7 grid (L)">
+  <Text 620 2855 11 #188060 0 "V2 pin 6 plate (R)">
+  <Text 130 2880 11 #854ca1 0 "V2 pin 2 grid (L)">
+  <Text 375 2880 11 #bd7012 0 "V2 pin 1 plate (R)">
+  <Text 620 2880 11 #404f69 0 "OD ratio wiper (R)">
+  <Text 130 2905 11 #bc3b81 0 "Master / PI input (L)">
+  <Text 375 2905 11 #167d91 0 "V4/V5 grid drive (R)">
+  <Text 620 2905 11 #776117 0 "V6/V7 grid drive (R)">
+  <Text 1055 2430 15 #244158 0 "4. Phase inverter input and push-pull outputs">
+  <Text 1055 2855 11 #185b9c 0 "PI input (R)">
+  <Text 1300 2855 11 #be492f 0 "V3 pin 6 (L)">
+  <Text 1545 2855 11 #188060 0 "V3 pin 1 (L)">
+  <Text 1055 2880 11 #854ca1 0 "Pin 6 minus pin 1 (L)">
+  <Text 130 2965 15 #244158 0 "5. 6L6 grid drive and individual plate current">
+  <Text 130 3390 11 #185b9c 0 "V4 grid (L)">
+  <Text 375 3390 11 #be492f 0 "V5 grid (L)">
+  <Text 620 3390 11 #188060 0 "V6 grid (L)">
+  <Text 130 3415 11 #854ca1 0 "V7 grid (L)">
+  <Text 375 3415 11 #bd7012 0 "V4 plate (R)">
+  <Text 620 3415 11 #404f69 0 "V5 plate (R)">
+  <Text 130 3440 11 #bc3b81 0 "V6 plate (R)">
+  <Text 375 3440 11 #167d91 0 "V7 plate (R)">
+  <Text 1055 2965 15 #244158 0 "6. Plate current in each output pair">
+  <Text 1055 3390 11 #185b9c 0 "V4 + V5 (L)">
+  <Text 1300 3390 11 #be492f 0 "V6 + V7 (L)">
+  <Text 130 3500 15 #244158 0 "7. Output transformer primary and speaker jack">
+  <Text 130 3925 11 #185b9c 0 "V4/V5 end to CT (L)">
+  <Text 375 3925 11 #be492f 0 "V6/V7 end to CT (L)">
+  <Text 620 3925 11 #188060 0 "Full primary A minus B (L)">
+  <Text 130 3950 11 #854ca1 0 "Speaker jack (R)">
+  <Text 1545 2345 11 #404f69 0 "FET out, if selected (L)">
+</Paintings>

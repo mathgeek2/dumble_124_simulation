@@ -1,0 +1,408 @@
+* Qucs 26.2.0  Shutdown_TAG.sch
+.INCLUDE "shutdown_tubes.inc"
+.SUBCKT AX7_valve plate grid cathode 
+
+Xval plate grid cathode AX7
+.ENDS
+.SUBCKT clean b5 clean_out fet_out normal_in v1a_p volume_w 
+C1 v1a_k 0  10U 
+C9 volume_w v1b_g  500P 
+C10 boot_c10_r14 boot_c10_r12  0.05U 
+C11 v1b_p clean_out  0.05U 
+C12 v1b_k 0  10U 
+
+R1 normal_in 0  1MEG tc1=0 tc2=0 
+R2 normal_in v1a_g  33K tc1=0 tc2=0 
+R3 b5 v1a_p  100K tc1=0 tc2=0 
+R4 v1a_k 0  1.5K tc1=0 tc2=0 
+R11 volume_w v1b_g  220K tc1=0 tc2=0 
+R12 boot_c10_r12 boot_r12_r13  10MEG tc1=0 tc2=0 
+R13 boot_r12_r13 v1b_g  10MEG tc1=0 tc2=0 
+R14 boot_c10_r14 boot_r14_r15  10MEG tc1=0 tc2=0 
+R15 boot_r14_r15 v1b_p  10MEG tc1=0 tc2=0 
+R16 b5 v1b_p  100K tc1=0 tc2=0 
+R17 v1b_k 0  1.5K tc1=0 tc2=0 
+XSK1A v1a_p v1a_g v1a_k AX7_valve
+XSK1B v1b_p v1b_g v1b_k AX7_valve
+RJ1 normal_in fet_out {contact(fet_input)}
+.ENDS
+.SUBCKT tone pab_coil_low relay_12v v1a_p volume_w 
+C2 mid_cap_in treble_top  300P 
+C3 v1a_p mid_cap_in  0.002U 
+C4 tone_low bass_top  0.1U 
+C5 tone_low mid_w  0.01U 
+C6 bass_top bass_bottom  0.001U 
+C7 c7_top 0  0.005U 
+C8 volume_in bright_c8_s2  300P 
+
+
+R5 v1a_p tone_low  150K tc1=0 tc2=0 
+R6 mid_cap_in 0  4.7MEG tc1=0 tc2=0 
+R7 rj_r7 volume_in  100K tc1=0 tc2=0 
+R8 bass_w rj_a_common  22MEG tc1=0 tc2=0 
+R9 bass_bottom 0  10K tc1=0 tc2=0 
+R10 rj_b_common treble_bottom  22MEG tc1=0 tc2=0 
+
+
+
+
+
+
+
+D1 pab_coil_low relay_12v rect
+RK1coil relay_12v pab_coil_low 960
+SK1AUP treble_bottom rj_b_common ctl_rest 0 relay_sw
+SK1BUP bass_w rj_a_common ctl_rest 0 relay_sw
+BK1rest ctl_rest 0 V={12-v(relay_12v,pab_coil_low)}
+RRV1a treble_top volume_in {max(.001,(250k)*(1-(treble)))}
+RRV1b volume_in treble_bottom {max(.001,(250k)*(treble))}
+RRV2a volume_in volume_w {max(.001,(1Meg)*(1-(volume)))}
+RRV2b volume_w 0 {max(.001,(1Meg)*(volume))}
+RRV3a unconnected__rv3_pada_ mid_w {max(.001,(250k)*(1-(middle)))}
+RRV3b mid_w 0 {max(.001,(250k)*(middle))}
+RRV4a bass_top bass_w {max(.001,(500k)*(1-(bass)))}
+RRV4b bass_w bass_bottom {max(.001,(500k)*(bass))}
+RS1 treble_top mid_cap_in {contact(midboost)}
+RS2 bright_c8_s2 volume_w {contact(bright)}
+RS3AUP rj_a_common bass_top {contact(rock==1)}
+RS3ADOWN rj_a_common rj_r7 {contact(rock==0)}
+RS3BUP rj_b_common bass_top {contact(rock==1)}
+RS3BDOWN rj_b_common c7_top {contact(rock==0)}
+.ENDS
+.SUBCKT fet b5 fet_d fet_in fet_out fet_vdd 
+C13 fet_vdd 0  100U 
+C14 fet_in fet_g  100P 
+C15 fet_d fet_trim_top  4.7U 
+C16 fet_s 0  4.7U 
+
+
+R18 b5 fet_vdd  150K tc1=0 tc2=0 
+R19 fet_vdd 0  {FET_R19} tc1=0 tc2=0 
+R20 fet_vdd fet_d  10K tc1=0 tc2=0 
+R21 fet_in 0  3.3MEG tc1=0 tc2=0 
+R22 fet_in fet_g  1MEG tc1=0 tc2=0 
+R23 fet_s 0  {FET_RS} tc1=0 tc2=0 
+
+RJ2in fet_in 0 {contact(1-fet_input)}
+RJ2out 0 fet_out {contact(1-fet_input)}
+JQ1 fet_d fet_g fet_s fet4416
+RRV5a fet_trim_top fet_out {max(.001,(10k)*(1-(fet_trim)))}
+RRV5b fet_out 0 {max(.001,(10k)*(fet_trim))}
+.ENDS
+.SUBCKT overdrive b4 clean_out od_coil_low od_out pi_in relay_12v send 
+C17 master_in send  15P 
+C18 v2a_p od1_coupled  0.01U 
+C19 v2a_p v2a_k  270P 
+C20 v2a_k 0  4.7U 
+C21 v2b_p od2_coupled  0.005U 
+C22 v2b_p v2b_k  270P 
+C23 v2b_k 0  4.7U 
+
+
+
+
+R24 od_in od_trim_top  {OD_ENTRY} tc1=0 tc2=0 
+R25 od_trim_w v2a_g  68K tc1=0 tc2=0 
+R26 b4 v2a_p  100K tc1=0 tc2=0 
+R27 v2a_k 0  1.5K tc1=0 tc2=0 
+R28 od1_coupled od_level_top  100K tc1=0 tc2=0 
+R29 od_level_w v2b_g  180K tc1=0 tc2=0 
+R30 b4 v2b_p  100K tc1=0 tc2=0 
+R31 v2b_k 0  1.5K tc1=0 tc2=0 
+R32 od2_coupled od_ratio_top  150K tc1=0 tc2=0 
+
+
+
+
+XSK2A v2a_p v2a_g v2a_k AX7_valve
+XSK2B v2b_p v2b_g v2b_k AX7_valve
+D2 od_coil_low relay_12v rect
+RJ4 pi_in send .05
+RK2coil relay_12v od_coil_low 960
+SK2AUP master_in clean_out ctl_rest 0 relay_sw
+SK2ADOWN master_in od_out relay_12v od_coil_low relay_sw
+SK2BUP od_in 0 ctl_rest 0 relay_sw
+SK2BDOWN od_in clean_out relay_12v od_coil_low relay_sw
+BK2rest ctl_rest 0 V={12-v(relay_12v,od_coil_low)}
+RRV6a master_in send {max(.001,(1Meg)*(1-(master)))}
+RRV6b send 0 {max(.001,(1Meg)*(master))}
+RRV7a od_trim_top od_trim_w {max(.001,(100k)*(1-(od_trim)))}
+RRV7b od_trim_w 0 {max(.001,(100k)*(od_trim))}
+RRV8a od_level_top od_level_w {max(.001,(250k)*(1-(od_level)))}
+RRV8b od_level_w 0 {max(.001,(250k)*(od_level))}
+RRV9a od_ratio_top od_out {max(.001,(100k)*(1-(od_ratio)))}
+RRV9b od_out 0 {max(.001,(100k)*(od_ratio))}
+.ENDS
+.SUBCKT inverter b3 bias ot_4_ohm pi_a_p pi_b_p pi_in power_grid_a power_grid_b 
+C24 pi_in pi_a_g  0.02U 
+C25 nfb_sum pi_b_g  0.1U 
+C26 presence_w 0  1.0U 
+C27 pi_a_p power_grid_a  0.1U 
+C28 pi_b_p power_grid_b  0.1U 
+
+R34 pi_tail nfb_sum  24K tc1=0 tc2=0 
+R35 pi_a_g pi_tail  1MEG tc1=0 tc2=0 
+R36 pi_k pi_tail  820 tc1=0 tc2=0 
+R37 pi_b_g pi_tail  1MEG tc1=0 tc2=0 
+R38 nfb_sum 0  390 tc1=0 tc2=0 
+R39 pi_a_p pi_bal_a  110K tc1=0 tc2=0 
+R40 pi_b_p pi_bal_b  120K tc1=0 tc2=0 
+R41 power_grid_a bias  220K tc1=0 tc2=0 
+R42 power_grid_b bias  220K tc1=0 tc2=0 
+
+
+XSK3A pi_a_p pi_a_g pi_k AX7_valve
+XSK3B pi_b_p pi_b_g pi_k AX7_valve
+R33 ot_4_ohm nfb_sum {fb_enable>.5 ? 4700 : 1e12}
+RRV10a pi_bal_a b3 {max(.001,(10k)*(1-(pi_balance)))}
+RRV10b b3 pi_bal_b {max(.001,(10k)*(pi_balance))}
+RRV11a nfb_sum presence_w {max(.001,(2k)*(1-(presence)))}
+RRV11b presence_w unconnected__rv11_padb_ {max(.001,(2k)*(presence))}
+.ENDS
+.SUBCKT BEAM_valve plate grid cathode screen 
+
+Xval plate grid cathode screen BEAM
+.ENDS
+.SUBCKT output b1 b2 ot_4_ohm power_grid_a power_grid_b speaker_out v4_k v5_k v6_k v7_k 
+
+R43 power_grid_a v4_g  5.1K tc1=0 tc2=0 
+R44 b2 v4_screen  470 tc1=0 tc2=0 
+R45 v4_k 0  1 tc1=0 tc2=0 
+R46 power_grid_a v5_g  5.1K tc1=0 tc2=0 
+R47 b2 v5_screen  470 tc1=0 tc2=0 
+R48 v5_k 0  1 tc1=0 tc2=0 
+R49 power_grid_b v6_g  5.1K tc1=0 tc2=0 
+R50 b2 v6_screen  470 tc1=0 tc2=0 
+R51 v6_k 0  1 tc1=0 tc2=0 
+R52 power_grid_b v7_g  5.1K tc1=0 tc2=0 
+R53 b2 v7_screen  470 tc1=0 tc2=0 
+R54 v7_k 0  1 tc1=0 tc2=0 
+
+XSK4 ot_plate_a v4_g v4_k v4_screen BEAM_valve
+XSK5 ot_plate_a v5_g v5_k v5_screen BEAM_valve
+XSK6 ot_plate_b v6_g v6_k v6_screen BEAM_valve
+XSK7 ot_plate_b v7_g v7_k v7_screen BEAM_valve
+
+
+Rload speaker_out 0 {load_ohms}
+RS104 speaker_out ot_4_ohm {contact(tap_ohms==4)}
+RS108 speaker_out ot_tap_mid {contact(tap_ohms==8)}
+RS1016 speaker_out ot_tap_up {contact(tap_ohms==16)}
+RotA ot_plate_a ota 35
+RotB ot_plate_b otb 35
+LotA ota b1 5
+LotB b1 otb 5
+Ls4 ot_4_ohm 0 .04
+Ls8 ot_tap_mid ot_4_ohm .006862915
+Ls16 ot_tap_up ot_tap_mid .01372583
+Kout LotA LotB Ls4 Ls8 Ls16 .9995
+.ENDS
+.SUBCKT high_voltage_shutdown b1 b2 b3 b4 b5 bias_ac heater_a heater_b mains_sw_line 
+C37 hv_raw reservoir_mid  220U 
+C38 reservoir_mid 0  220U 
+C39 b2 0  22U 
+C40 b3 0  22U 
+C41 b4 0  22U 
+C42 b5 0  22U 
+
+
+
+
+
+
+
+R63 hv_raw reservoir_mid  270K tc1=0 tc2=0 
+R64 reservoir_mid 0  270K tc1=0 tc2=0 
+R65 b2 b3  2.2K tc1=0 tc2=0 
+R66 b3 b4  22K tc1=0 tc2=0 
+R67 b4 b5  2.2K tc1=0 tc2=0 
+
+
+
+
+D8 hv_ac_a hv_a_series fastrect
+D9 hv_a_series hv_raw fastrect
+D10 hv_ac_b hv_b_series fastrect
+D11 hv_b_series hv_raw fastrect
+RF1 mains_l mains_fused .01
+L1 b1 choke 4
+Rchoke choke b2 108
+Vline mains_l 0 SIN(0 {mains_rms*sqrt(2)} 60 0 0 0 3600)
+SS8 mains_fused mains_sw_line ctl_s8 0 mains_switch
+Vctl ctl_s8 0 PWL(0 1 59.999999 1 60 0)
+.model mains_switch sw(ron=.01 roff=1e12 vt=.5 vh=.05)
+Rprimary_ref mains_sw_line 0 100k
+RS9 hv_raw b1 {contact(standby_run)}
+EhtA ht_a_src 0 mains_sw_line 0 {ht_half/115.9}
+EhtB ht_b_src 0 mains_sw_line 0 {-ht_half/115.9}
+RhtA ht_a_src hv_ac_a 30
+RhtB ht_b_src hv_ac_b 30
+Ebias bias_ac 0 mains_sw_line 0 {bias_vac/115.9}
+Ehtr heater_a heater_b mains_sw_line 0 {6.3/115.9}
+Rhtr heater_a heater_b .9
+.ENDS
+.SUBCKT bias bias bias_ac heater_a heater_b 
+C35 0 bias_raw  47U 
+C36 0 bias  47U 
+
+R58 bias_ac bias_rect_k  {R58VAL} tc1=0 tc2=0 
+R59 bias_raw bias  {R59VAL} tc1=0 tc2=0 
+R60 bias_tail 0  {R60VAL} tc1=0 tc2=0 
+R61 heater_b 0  120 tc1=0 tc2=0 
+R62 heater_a 0  120 tc1=0 tc2=0 
+
+D7 bias_raw bias_rect_k rect
+RRV12a bias rv12_slider {max(.001,(biaspot)*(1-(1-biaspos)))}
+RRV12b rv12_slider bias_tail {max(.001,(biaspot)*(1-biaspos))}
+RRV12w rv12_slider bias {contact(1-wiper_open)}
+.ENDS
+.SUBCKT relays mains_sw_line od_coil_low pab_coil_low relay_12v 
+C29 od_coil_low 0  0.1U 
+C30 pab_coil_low pab_return  0.1U 
+C31 od_return 0  0.1U 
+C32 pab_return 0  0.1U 
+C33 relay_raw 0  1000U 
+C34 relay_12v 0  1000U 
+
+
+
+
+
+
+
+R55 relay_12v od_led_feed  1K tc1=0 tc2=0 
+R56 relay_12v pab_led_feed  1K tc1=0 tc2=0 
+R57 relay_12v panel_led_a  1K tc1=0 tc2=0 
+
+
+
+
+
+
+D3 relay_ac_b relay_raw rect
+D4 relay_ac_a relay_raw rect
+D5 0 relay_ac_b rect
+D6 0 relay_ac_a rect
+DLED1 panel_led_a 0 pilot
+DLED2 od_led_feed od_return pilot
+DLED3 pab_led_feed pab_return pilot
+RS4 od_coil_low od_return .05
+RS5 pab_coil_low pab_return .05
+RS6 0 od_return {contact(od_on)}
+RS7 0 pab_return {contact(pab_on)}
+Et2 ra relay_ac_b mains_sw_line 0 {12/115.9}
+Rt2 ra relay_ac_a 3
+Rt2ref relay_ac_b 0 1g
+Bu1 reg 0 V={max(0,min(12,v(relay_raw)-2))}
+Ru1 reg relay_12v 0.15
+Ru1q relay_raw 0 3k
+.ENDS
+.PARAM mains_rms = 120
+.PARAM ht_half = 348
+.PARAM bias_vac = 60
+.PARAM r58val = 470
+.PARAM r59val = 10k
+.PARAM r60val = 15k
+.PARAM biaspot = 10k
+.PARAM biaspos = .5
+.PARAM wiper_open = 0
+.PARAM fet_r19 = 8.2k
+.PARAM fet_rs = 3k
+.PARAM od_entry = 220k
+.PARAM fet_input = 0
+.PARAM od_on = 0
+.PARAM pab_on = 0
+.PARAM rock = 1
+.PARAM midboost = 0
+.PARAM bright = 0
+.PARAM master = .25
+.PARAM volume = .5
+.PARAM treble = .5
+.PARAM middle = .5
+.PARAM bass = .5
+.PARAM od_trim = .35
+.PARAM od_level = .5
+.PARAM od_ratio = .5
+.PARAM fet_trim = .5
+.PARAM pi_balance = .5
+.PARAM presence = .5
+.PARAM tap_ohms = 4
+.PARAM load_ohms = 4
+.PARAM standby_run = 1
+.PARAM drive_v = 0
+.PARAM drive_hz = 1000
+.PARAM fb_enable = 1
+.PARAM cutoff = 0
+XStage1 b5 clean_out fet_out normal_in v1a_p volume_w clean
+XStage2 pab_coil_low relay_12v v1a_p volume_w tone
+XStage3 b5 fet_d fet_in fet_out fet_vdd fet
+XStage4 b4 clean_out od_coil_low od_out pi_in relay_12v send overdrive
+XStage5 b3 bias ot_4_ohm pi_a_p pi_b_p pi_in power_grid_a power_grid_b inverter
+XStage6 b1 b2 ot_4_ohm power_grid_a power_grid_b speaker_out v4_k v5_k v6_k v7_k output
+XStage7 b1 b2 b3 b4 b5 bias_ac heater_a heater_b mains_sw_line high_voltage_shutdown
+XStage8 bias bias_ac heater_a heater_b bias
+XStage9 mains_sw_line od_coil_low pab_coil_low relay_12v relays
+
+
+
+VInputReturn input_return 0 DC 0
+Vguitar guitar input_return SIN(0 {drive_v} {drive_hz} 7.8)
+Rpickup guitar jack_drive 10k
+Rnormal jack_drive normal_in {contact(1-fet_input)}
+Rfet jack_drive fet_in {contact(fet_input)}
+.options method=gear reltol=.001 abstol=1e-10 vntol=2u
+.csparam old_od={od_on}
+
+.control
+
+set numdgt=10
+foreach mode 0 1
+alterparam cutoff=$mode
+if $mode = 0
+set state=hot
+else
+set state=cutoff
+end
+reset
+save v(xstage7.hv_raw) v(xstage7.reservoir_mid) v(b1) v(b2) v(b3) v(b4) v(b5) v(xstage8.bias_raw) v(bias) v(xstage9.relay_raw) v(relay_12v) v(fet_vdd) v(mains_sw_line)
+tran .01 360 59 .001
+let c37=v(xstage7.hv_raw,xstage7.reservoir_mid)
+let c38=v(xstage7.reservoir_mid)
+let c39=v(b2)
+let c40=v(b3)
+let c41=v(b4)
+let c42=v(b5)
+let b1=v(b1)
+let c35=-v(xstage8.bias_raw)
+let c36=-v(bias)
+let c33=v(xstage9.relay_raw)
+let c34=v(relay_12v)
+let c13=v(fet_vdd)
+linearize c37 c38 c39 c40 c41 c42 b1 c35 c36 c33 c34 c13
+let const.seconds=time-60
+let const.c37=c37
+let const.c38=c38
+let const.c39=c39
+let const.c40=c40
+let const.c41=c41
+let const.c42=c42
+let const.b1=b1
+let const.c35=c35
+let const.c36=c36
+let const.c33=c33
+let const.c34=c34
+let const.c13=c13
+setplot const
+setscale seconds
+settype notype c37 c38 c39 c40 c41 c42 b1 c35 c36 c33 c34 c13
+write custom#{$state}#.plot c37 c38 c39 c40 c41 c42 b1 c35 c36 c33 c34 c13
+unlet c37 c38 c39 c40 c41 c42 b1 c35 c36 c33 c34 c13
+destroy all
+end
+reset
+destroy all
+reset
+
+exit
+.endc
+.END

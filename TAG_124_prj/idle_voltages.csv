@@ -1,0 +1,47 @@
+Test point,ngspice node(s),Measurement (V),TAG nominal,TAG nominal settling (s)
+b1,b1,DC average,483.37147,1.2
+b2,b2,DC average,481.75717,1.3
+b3,b3,DC average,464.15406,1.9
+b4,b4,DC average,335.44843,5.8
+b5,b5,DC average,326.75481,6.0
+bias,bias,DC average,-50.67373,2.0
+xstage8.bias_raw,xstage8.bias_raw,DC average,-76.010712,1.3
+relay_12v,relay_12v,DC average,11.998451,0.2
+heater_a,heater_a,AC RMS,3.2615492,0.1
+heater_b,heater_b,AC RMS,3.2615492,0.1
+"heater_a,heater_b","heater_a,heater_b",AC RMS,6.5230984,0.1
+bias_ac,bias_ac,AC RMS,62.124747,0.1
+V1 pin 1,xstage1.v1b_p,DC average,234.50394,11.6
+V1 pin 2,xstage1.v1b_g,DC average,0.0005456658,24.2
+V1 pin 3,xstage1.v1b_k,DC average,1.3837617,13.7
+V1 pin 6,v1a_p,DC average,234.51874,6.0
+V1 pin 7,xstage1.v1a_g,DC average,4.2960844e-05,0.1
+V1 pin 8,xstage1.v1a_k,DC average,1.3835395,6.3
+V2 pin 1,xstage4.v2b_p,DC average,240.51385,5.7
+V2 pin 2,xstage4.v2b_g,DC average,0.00030473469,6.0
+V2 pin 3,xstage4.v2b_k,DC average,1.4240172,5.9
+V2 pin 6,xstage4.v2a_p,DC average,240.51991,5.7
+V2 pin 7,xstage4.v2a_g,DC average,9.9314158e-05,0.1
+V2 pin 8,xstage4.v2a_k,DC average,1.4239263,6.0
+V3 pin 1,pi_b_p,DC average,333.12054,3.5
+V3 pin 2,xstage5.pi_b_g,DC average,52.407031,4.0
+V3 pin 3,xstage5.pi_k,DC average,54.17009,3.9
+V3 pin 6,pi_a_p,DC average,337.30511,2.5
+V3 pin 7,xstage5.pi_a_g,DC average,52.407027,3.9
+V3 pin 8,xstage5.pi_k,DC average,54.17009,3.9
+V4 pin 3,xstage6.ot_plate_a,DC average,481.82415,1.3
+V4 pin 4,xstage6.v4_screen,DC average,480.94218,1.4
+V4 pin 5,xstage6.v4_g,DC average,-50.673369,2.1
+V4 pin 8,v4_k,DC average,0.023838647,2.1
+V5 pin 3,xstage6.ot_plate_a,DC average,481.82415,1.3
+V5 pin 4,xstage6.v5_screen,DC average,480.94218,1.4
+V5 pin 5,xstage6.v5_g,DC average,-50.673369,2.1
+V5 pin 8,v5_k,DC average,0.023838647,2.1
+V6 pin 3,xstage6.ot_plate_b,DC average,481.82415,1.2
+V6 pin 4,xstage6.v6_screen,DC average,480.94221,1.3
+V6 pin 5,xstage6.v6_g,DC average,-50.673492,1.6
+V6 pin 8,v6_k,DC average,0.023838356,1.5
+V7 pin 3,xstage6.ot_plate_b,DC average,481.82415,1.2
+V7 pin 4,xstage6.v7_screen,DC average,480.94221,1.3
+V7 pin 5,xstage6.v7_g,DC average,-50.673492,1.6
+V7 pin 8,v7_k,DC average,0.023838356,1.5
